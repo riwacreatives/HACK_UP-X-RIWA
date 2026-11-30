@@ -9,6 +9,12 @@
  *  - Mobile Drawer Navigation
  */
 
+// Import Vercel Analytics
+import { inject } from '@vercel/analytics';
+
+// Initialize Vercel Analytics
+inject();
+
 document.addEventListener('DOMContentLoaded', () => {
   initHeroCanvas();
   initTiltPoster();
