@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDockObserver();
   initCustomCursor();
   initStampCardInteractions();
+  initReadyBannerParallax();
 });
 
 /**
@@ -1090,5 +1091,74 @@ function initStampCardInteractions() {
         }, 520);
       }
     });
+  });
+}
+
+/**
+ * 11. READY BANNER LAYERED PARALLAX & 3D POSTER TILT
+ */
+function initReadyBannerParallax() {
+  const banner = document.getElementById('readyBannerCard');
+  if (!banner) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+  if (prefersReduced || isTouch) return;
+
+  const depthItems = Array.from(banner.querySelectorAll('[data-depth]'));
+  const posterWrap = document.getElementById('readyPosterWrap');
+
+  let targetPx = 0;
+  let targetPy = 0;
+  let currentPx = 0;
+  let currentPy = 0;
+  let rafId = null;
+  let isHovering = false;
+
+  function renderParallax() {
+    currentPx += (targetPx - currentPx) * 0.12;
+    currentPy += (targetPy - currentPy) * 0.12;
+
+    depthItems.forEach((el) => {
+      const depth = parseFloat(el.dataset.depth || '12');
+      const moveX = (currentPx * depth).toFixed(2);
+      const moveY = (currentPy * depth).toFixed(2);
+      el.style.translate = `${moveX}px ${moveY}px`;
+    });
+
+    if (posterWrap) {
+      if (isHovering) {
+        const rotY = (currentPx * 7).toFixed(2);
+        const rotX = (-currentPy * 7).toFixed(2);
+        posterWrap.style.transform = `perspective(950px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.015, 1.015, 1.015)`;
+      } else {
+        posterWrap.style.transform = '';
+      }
+    }
+
+    if (isHovering || Math.abs(targetPx - currentPx) > 0.002 || Math.abs(targetPy - currentPy) > 0.002) {
+      rafId = requestAnimationFrame(renderParallax);
+    } else {
+      rafId = null;
+    }
+  }
+
+  banner.addEventListener('mouseenter', () => {
+    isHovering = true;
+    if (!rafId) rafId = requestAnimationFrame(renderParallax);
+  });
+
+  banner.addEventListener('mousemove', (e) => {
+    const rect = banner.getBoundingClientRect();
+    targetPx = (e.clientX - rect.left) / rect.width - 0.5;
+    targetPy = (e.clientY - rect.top) / rect.height - 0.5;
+    if (!rafId) rafId = requestAnimationFrame(renderParallax);
+  }, { passive: true });
+
+  banner.addEventListener('mouseleave', () => {
+    isHovering = false;
+    targetPx = 0;
+    targetPy = 0;
+    if (!rafId) rafId = requestAnimationFrame(renderParallax);
   });
 }

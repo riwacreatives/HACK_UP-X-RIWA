@@ -1380,7 +1380,32 @@
 
     <!-- SECTION 09: READY TO BUILD? CALLOUT BANNER -->
     <section class="section-container" aria-label="Call to action">
-      <div class="ready-banner-card">
+      <div class="ready-banner-card" id="readyBannerCard">
+        <!-- Decorative Animated Risograph Background Layer -->
+        <div class="ready-bg-shapes" aria-hidden="true">
+          <div class="ready-bg-grid"></div>
+          <div class="ready-bg-halftone"></div>
+          <div class="ready-shape-sun" data-depth="14"></div>
+          <div class="ready-shape-orbit" data-depth="9"></div>
+          <div class="ready-shape-ring" data-depth="18"></div>
+          <div class="ready-shape-diamond" data-depth="22"></div>
+          <svg class="ready-shape-star star-orange" data-depth="24" viewBox="0 0 32 32" fill="none">
+            <path d="M16 1L19.5 12.5L31 16L19.5 19.5L16 31L12.5 19.5L1 16L12.5 12.5L16 1Z" fill="#ef6627" stroke="#0c1b2a" stroke-width="2"/>
+          </svg>
+          <svg class="ready-shape-star star-yellow" data-depth="16" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2L19 13L30 16L19 19L16 30L13 19L2 16L13 13L16 2Z" fill="#ffc50f" stroke="#0c1b2a" stroke-width="2"/>
+          </svg>
+          <svg class="ready-shape-squiggle" data-depth="12" viewBox="0 0 120 28" fill="none">
+            <path d="M4 18C14 4 24 4 34 18C44 32 54 4 64 18C74 32 84 4 94 18C104 32 110 12 116 8" stroke="#169855" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span class="ready-float-chip chip-code" data-depth="20">&lt;/&gt; 24H SPRINT</span>
+          <span class="ready-float-chip chip-free" data-depth="15">★ 100% FREE</span>
+          <span class="ready-corner-mark mark-tl">+</span>
+          <span class="ready-corner-mark mark-tr">+</span>
+          <span class="ready-corner-mark mark-bl">+</span>
+          <span class="ready-corner-mark mark-br">+</span>
+        </div>
+
         <div class="ready-banner-left">
           <span class="stamp-pill stamp-orange">YOUR IDEA HAS A PLACE HERE</span>
           <h2 class="ready-title">READY TO BUILD?</h2>
@@ -1393,9 +1418,17 @@
               <span>Join WhatsApp Group</span>
             </a>
           </div>
+          <div class="ready-meta-strip">
+            <span class="ready-meta-pill"><span class="meta-dot dot-orange"></span>24H Open Greens</span>
+            <span class="ready-meta-pill"><span class="meta-dot dot-green"></span>60 Squads • 75 Districts</span>
+            <span class="ready-meta-pill"><span class="meta-dot dot-navy"></span>₹45K+ Prizes &amp; PPOs</span>
+          </div>
         </div>
+
         <div class="ready-banner-right">
-          <img src="assets/poster_ready_to_build.jpg" alt="Ready to Build on Unstop" class="ready-poster-img">
+          <div class="ready-poster-wrap" id="readyPosterWrap">
+            <img src="assets/poster_ready_to_build.jpg" alt="Ready to Build on Unstop" class="ready-poster-img">
+          </div>
         </div>
       </div>
     </section>
