@@ -10,6 +10,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initInteractiveHeader();
   initHeroCanvas();
   initTiltPoster();
   initCountdown();
@@ -21,6 +22,223 @@ document.addEventListener('DOMContentLoaded', () => {
   initCustomCursor();
   initStampCardInteractions();
 });
+
+/**
+ * 0. INTERACTIVE HEADER ENGINE (SCROLL MORPH, PROGRESS RAIL, SLIDING PILL & SCROLL-SPY)
+ */
+function initInteractiveHeader() {
+  const header = document.getElementById('topNav');
+  const scrollBar = document.getElementById('headerScrollBar');
+  const navMenu = document.getElementById('headerNavMenu');
+  const navIndicator = document.getElementById('navIndicator');
+  const navLinks = navMenu ? Array.from(navMenu.querySelectorAll('.nav-link')) : [];
+  const mobileLinks = Array.from(document.querySelectorAll('.mobile-nav-link'));
+  const liveStatusPill = document.getElementById('liveStatusPill');
+  const liveStatusText = document.getElementById('liveStatusText');
+  const headerCta = document.getElementById('headerCtaBtn');
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+  let activeSectionId = null;
+  let hoveredLink = null;
+
+  // 1. Scroll Compact Morph & Progress Rail
+  let scrollTicking = false;
+  function updateScrollUI() {
+    scrollTicking = false;
+    const scrollY = window.scrollY || window.pageYOffset;
+
+    if (header) {
+      header.classList.toggle('scrolled', scrollY > 24);
+    }
+
+    if (scrollBar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+      scrollBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScrollUI);
+    }
+  }, { passive: true });
+  updateScrollUI();
+
+  // 2. Sliding Magnetic Pill Indicator & Scroll-Spy
+  function positionIndicator(targetLink, isHoverState = false) {
+    if (!navIndicator || !navMenu) return;
+
+    navLinks.forEach((link) => link.classList.remove('is-pill-target'));
+
+    if (!targetLink) {
+      navIndicator.classList.remove('is-visible', 'is-hovering');
+      return;
+    }
+
+    const menuRect = navMenu.getBoundingClientRect();
+    const linkRect = targetLink.getBoundingClientRect();
+    if (linkRect.width === 0) return;
+
+    const offsetLeft = linkRect.left - menuRect.left - 2; // account for 2px border
+    navIndicator.style.width = `${linkRect.width}px`;
+    navIndicator.style.transform = `translate3d(${offsetLeft.toFixed(1)}px, 0, 0)`;
+    navIndicator.classList.add('is-visible');
+    navIndicator.classList.toggle('is-hovering', isHoverState);
+    targetLink.classList.add('is-pill-target');
+  }
+
+  function getLinkBySectionId(id) {
+    if (!id) return null;
+    return navLinks.find((link) => link.getAttribute('href') === `#${id}`) || null;
+  }
+
+  function syncActiveNav(id) {
+    activeSectionId = id;
+
+    mobileLinks.forEach((mLink) => {
+      const matches = mLink.getAttribute('href') === `#${id}`;
+      mLink.classList.toggle('active', matches);
+    });
+
+    if (!hoveredLink) {
+      positionIndicator(getLinkBySectionId(activeSectionId), false);
+    }
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener('mouseenter', () => {
+      hoveredLink = link;
+      positionIndicator(link, true);
+    });
+
+    link.addEventListener('focus', () => {
+      hoveredLink = link;
+      positionIndicator(link, true);
+    });
+
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href') || '';
+      if (href.startsWith('#')) {
+        activeSectionId = href.slice(1);
+        syncActiveNav(activeSectionId);
+      }
+    });
+  });
+
+  if (navMenu) {
+    navMenu.addEventListener('mouseleave', () => {
+      hoveredLink = null;
+      positionIndicator(getLinkBySectionId(activeSectionId), false);
+    });
+
+    navMenu.addEventListener('focusout', (e) => {
+      if (!navMenu.contains(e.relatedTarget)) {
+        hoveredLink = null;
+        positionIndicator(getLinkBySectionId(activeSectionId), false);
+      }
+    });
+  }
+
+  // IntersectionObserver Scroll-Spy for sections
+  const sectionIds = ['hero', ...navLinks.map((l) => (l.getAttribute('href') || '').replace('#', '')).filter(Boolean)];
+  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const visibleRatios = new Map();
+
+    const spyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          visibleRatios.set(entry.target.id, entry.intersectionRatio);
+        } else {
+          visibleRatios.delete(entry.target.id);
+        }
+      });
+
+      if (visibleRatios.size > 0) {
+        // Pick section closest to upper viewport focus
+        let bestId = null;
+        let bestScore = -1;
+
+        sections.forEach((sec) => {
+          if (!visibleRatios.has(sec.id)) return;
+          const rect = sec.getBoundingClientRect();
+          const topDistance = Math.abs(rect.top - 110);
+          const score = (visibleRatios.get(sec.id) * 1000) - topDistance * 0.6;
+          if (score > bestScore) {
+            bestScore = score;
+            bestId = sec.id;
+          }
+        });
+
+        if (bestId === 'hero') {
+          syncActiveNav(null);
+        } else if (bestId) {
+          syncActiveNav(bestId);
+        }
+      }
+    }, {
+      rootMargin: '-18% 0px -48% 0px',
+      threshold: [0.05, 0.25, 0.5]
+    });
+
+    sections.forEach((sec) => spyObserver.observe(sec));
+  }
+
+  window.addEventListener('resize', () => {
+    const target = hoveredLink || getLinkBySectionId(activeSectionId);
+    positionIndicator(target, Boolean(hoveredLink));
+  }, { passive: true });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      const target = hoveredLink || getLinkBySectionId(activeSectionId);
+      positionIndicator(target, Boolean(hoveredLink));
+    });
+  }
+
+  // 3. Live Status Pill Micro-Ticker
+  if (liveStatusPill && liveStatusText && !prefersReduced) {
+    const statuses = [
+      'REGISTRATIONS OPEN ON UNSTOP',
+      '75 DISTRICTS • OPEN GREENS',
+      '₹45K+ PRIZES • DIRECT PPOS'
+    ];
+    let statusIdx = 0;
+    let statusPaused = false;
+
+    liveStatusPill.addEventListener('mouseenter', () => { statusPaused = true; });
+    liveStatusPill.addEventListener('mouseleave', () => { statusPaused = false; });
+
+    setInterval(() => {
+      if (statusPaused || document.hidden) return;
+      statusIdx = (statusIdx + 1) % statuses.length;
+      liveStatusText.classList.add('is-swapping');
+      setTimeout(() => {
+        liveStatusText.textContent = statuses[statusIdx];
+        liveStatusText.classList.remove('is-swapping');
+      }, 180);
+    }, 4500);
+  }
+
+  // 4. Subtle Magnetic Pull on Header CTA
+  if (headerCta && isFinePointer && !prefersReduced) {
+    headerCta.addEventListener('mousemove', (e) => {
+      const rect = headerCta.getBoundingClientRect();
+      const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
+      const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 4;
+      headerCta.style.transform = `translate(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px)`;
+    });
+
+    headerCta.addEventListener('mouseleave', () => {
+      headerCta.style.transform = '';
+    });
+  }
+}
 
 /**
  * 1. 60FPS INTERACTIVE 3D PERSPECTIVE GRID & CODE PARTICLES CANVAS
@@ -418,17 +636,40 @@ function initFaqAccordion() {
 function initMobileNav() {
   const toggleBtn = document.getElementById('mobileMenuBtn');
   const drawer = document.getElementById('mobileDrawer');
+  const header = document.getElementById('topNav');
   if (!toggleBtn || !drawer) return;
 
-  toggleBtn.addEventListener('click', () => {
-    drawer.classList.toggle('open');
+  function setDrawerState(isOpen) {
+    drawer.classList.toggle('open', isOpen);
+    toggleBtn.classList.toggle('is-open', isOpen);
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    drawer.setAttribute('aria-hidden', String(!isOpen));
+  }
+
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const nextState = !drawer.classList.contains('open');
+    setDrawerState(nextState);
   });
 
-  const links = drawer.querySelectorAll('.mobile-nav-link');
+  const links = drawer.querySelectorAll('.mobile-nav-link, .mobile-drawer-cta a');
   links.forEach((l) => {
     l.addEventListener('click', () => {
-      drawer.classList.remove('open');
+      setDrawerState(false);
     });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      setDrawerState(false);
+      toggleBtn.focus();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (drawer.classList.contains('open') && header && !header.contains(e.target)) {
+      setDrawerState(false);
+    }
   });
 }
 

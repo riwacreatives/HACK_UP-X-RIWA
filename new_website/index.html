@@ -102,20 +102,21 @@
 </head>
 <body class="theme-paper">
 
-  <!-- Top System Header // Directory -->
+  <!-- Top System Header // Interactive Directory -->
   <header class="site-header" id="topNav">
     <div class="header-container">
       <div class="header-brand-wrap">
         <a href="#hero" class="brand-link" aria-label="Hack Uttar Pradesh 2026 Home">
           <img src="assets/logo_lockup.svg" alt="Hack Uttar Pradesh 2026" class="brand-logo-img">
         </a>
-        <div class="status-live-pill">
-          <span class="pulsing-dot"></span>
-          <span class="pill-text">REGISTRATIONS OPEN ON UNSTOP</span>
-        </div>
+        <a href="#timeline" class="status-live-pill" id="liveStatusPill" title="Registrations open — jump to schedule">
+          <span class="pulsing-dot" aria-hidden="true"></span>
+          <span class="pill-text" id="liveStatusText">REGISTRATIONS OPEN ON UNSTOP</span>
+        </a>
       </div>
 
-      <nav class="header-nav-menu" aria-label="Main Navigation">
+      <nav class="header-nav-menu" id="headerNavMenu" aria-label="Main Navigation">
+        <span class="nav-active-indicator" id="navIndicator" aria-hidden="true"></span>
         <a href="#how-it-works" class="nav-link">How It Works</a>
         <a href="#arenas" class="nav-link">Arenas</a>
         <a href="#experience" class="nav-link">Open Greens</a>
@@ -126,31 +127,39 @@
       </nav>
 
       <div class="header-actions">
-        <a href="https://unstop.com/hackathons/hack-uttar-pradesh-2026-riwa-creatives-1817499" target="_blank" rel="noopener noreferrer" class="btn-neo btn-primary-orange btn-header-cta">
-          <span>Register on Unstop ↗</span>
+        <a href="https://unstop.com/hackathons/hack-uttar-pradesh-2026-riwa-creatives-1817499" target="_blank" rel="noopener noreferrer" class="btn-neo btn-primary-orange btn-header-cta" id="headerCtaBtn">
+          <span>Register on Unstop</span>
+          <span class="cta-arrow" aria-hidden="true">↗</span>
         </a>
-        <button type="button" class="mobile-toggle-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
+        <button type="button" class="mobile-toggle-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="bar bar-top"></span>
+          <span class="bar bar-mid"></span>
+          <span class="bar bar-bot"></span>
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer Navigation -->
-    <div class="mobile-nav-drawer" id="mobileDrawer">
-      <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
-      <a href="#arenas" class="mobile-nav-link">Building Arenas</a>
-      <a href="#experience" class="mobile-nav-link">Open Greens</a>
-      <a href="#prizes" class="mobile-nav-link">Prize Pool & PPOs</a>
-      <a href="#sponsors" class="mobile-nav-link">Sponsors</a>
-      <a href="#timeline" class="mobile-nav-link">Schedule</a>
-      <a href="#faq" class="mobile-nav-link">FAQs</a>
-      <div class="mobile-drawer-cta">
-        <a href="https://unstop.com/hackathons/hack-uttar-pradesh-2026-riwa-creatives-1817499" target="_blank" rel="noopener noreferrer" class="btn-neo btn-primary-orange btn-full">
-          <span>Register on Unstop ↗</span>
-        </a>
+    <div class="mobile-nav-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <a href="#how-it-works" class="mobile-nav-link" style="--item-idx: 0"><span class="mobile-nav-idx">01</span><span class="mobile-nav-label">How It Works</span><span class="mobile-nav-arrow">→</span></a>
+        <a href="#arenas" class="mobile-nav-link" style="--item-idx: 1"><span class="mobile-nav-idx">02</span><span class="mobile-nav-label">Building Arenas</span><span class="mobile-nav-arrow">→</span></a>
+        <a href="#experience" class="mobile-nav-link" style="--item-idx: 2"><span class="mobile-nav-idx">03</span><span class="mobile-nav-label">Open Greens</span><span class="mobile-nav-arrow">→</span></a>
+        <a href="#prizes" class="mobile-nav-link" style="--item-idx: 3"><span class="mobile-nav-idx">04</span><span class="mobile-nav-label">Prize Pool &amp; PPOs</span><span class="mobile-nav-arrow">→</span></a>
+        <a href="#sponsors" class="mobile-nav-link" style="--item-idx: 4"><span class="mobile-nav-idx">05</span><span class="mobile-nav-label">Sponsors</span><span class="mobile-nav-arrow">→</span></a>
+        <a href="#timeline" class="mobile-nav-link" style="--item-idx: 5"><span class="mobile-nav-idx">06</span><span class="mobile-nav-label">Schedule</span><span class="mobile-nav-arrow">→</span></a>
+        <a href="#faq" class="mobile-nav-link" style="--item-idx: 6"><span class="mobile-nav-idx">07</span><span class="mobile-nav-label">FAQs</span><span class="mobile-nav-arrow">→</span></a>
+        <div class="mobile-drawer-cta">
+          <a href="https://unstop.com/hackathons/hack-uttar-pradesh-2026-riwa-creatives-1817499" target="_blank" rel="noopener noreferrer" class="btn-neo btn-primary-orange btn-full">
+            <span>Register on Unstop ↗</span>
+          </a>
+        </div>
       </div>
+    </div>
+
+    <!-- Scroll Progress Ink Rail -->
+    <div class="header-scroll-track" aria-hidden="true">
+      <div class="header-scroll-bar" id="headerScrollBar"></div>
     </div>
   </header>
 
