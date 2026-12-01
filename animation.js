@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCustomCursor();
   initStampCardInteractions();
   initReadyBannerParallax();
+  initSideDoodlesParallax();
 });
 
 /**
@@ -1161,4 +1162,53 @@ function initReadyBannerParallax() {
     targetPy = 0;
     if (!rafId) rafId = requestAnimationFrame(renderParallax);
   });
+}
+
+/**
+ * 12. SCROLL-LINKED SIDE-MARGIN DOODLE PARALLAX
+ */
+function initSideDoodlesParallax() {
+  const doodles = Array.from(document.querySelectorAll('.side-doodle[data-parallax]'));
+  if (!doodles.length) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  let ticking = false;
+
+  function updateParallax() {
+    ticking = false;
+    if (window.innerWidth < 1120) return;
+
+    const vh = window.innerHeight;
+    const midY = vh * 0.5;
+
+    doodles.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < -220 || rect.top > vh + 220) return;
+
+      const speed = parseFloat(el.dataset.parallax || '0.05');
+      const distFromCenter = (rect.top + rect.height * 0.5) - midY;
+      const offsetY = (distFromCenter * speed).toFixed(1);
+      el.style.translate = `0px ${offsetY}px`;
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateParallax);
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth < 1120) {
+      doodles.forEach((el) => { el.style.translate = ''; });
+    } else if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateParallax);
+    }
+  }, { passive: true });
+
+  updateParallax();
 }

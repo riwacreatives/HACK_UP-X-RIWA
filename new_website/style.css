@@ -1054,8 +1054,8 @@ HERO SECTION
 .metric-ticket-card.postage-stamp {
   background-color: #ffffff;
   background-image:
-  radial-gradient(circle at 0px 9px, var(--bg-canvas) 3.5px, transparent 4px),
-  radial-gradient(circle at 100% 9px, var(--bg-canvas) 3.5px, transparent 4px);
+    radial-gradient(circle at 0px 9px, var(--bg-canvas) 3.5px, transparent 4px),
+    radial-gradient(circle at 100% 9px, var(--bg-canvas) 3.5px, transparent 4px);
   background-size: 100% 18px;
   border: 2px solid var(--bg-navy);
   border-radius: 4px;
@@ -1181,9 +1181,263 @@ DUAL INFINITE RUNNING MARQUEE
 
 
 /* ==========================================================================
-COMMON SECTION STYLES
+COMMON SECTION STYLES & SIDE-MARGIN DOODLE CANVAS
 ========================================================================== */
+.sections-stage {
+  position: relative;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(rgba(12, 27, 42, 0.055) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+}
+
+.side-doodles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.side-rail {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  width: 1px;
+  border-left: 1.5px dashed rgba(12, 27, 42, 0.14);
+}
+
+.side-rail-left {
+  left: 18px;
+}
+
+.side-rail-right {
+  right: 18px;
+}
+
+.side-rail::before,
+.side-rail::after {
+  content: "";
+  position: absolute;
+  left: -4.5px;
+  width: 8px;
+  height: 36px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--bg-orange) 0%, var(--bg-orange) 33%, var(--bg-yellow) 33%, var(--bg-yellow) 66%, var(--bg-green) 66%, var(--bg-green) 100%);
+  border: 1.5px solid var(--bg-navy);
+}
+
+.side-rail::before {
+  top: 21%;
+}
+
+.side-rail::after {
+  top: 67%;
+}
+
+.side-doodle {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  will-change: translate, transform;
+  opacity: 0.92;
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.side-doodle-left {
+  left: clamp(16px, 2.2vw, 48px);
+  transform-origin: left center;
+}
+
+.side-doodle-right {
+  right: clamp(16px, 2.2vw, 48px);
+  transform-origin: right center;
+}
+
+.doodle-svg {
+  filter: drop-shadow(3px 3px 0px rgba(12, 27, 42, 0.14));
+}
+
+.doodle-tag {
+  font-family: 'Spline Sans Mono', var(--font-display), monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  background-color: #ffffff;
+  color: var(--bg-navy);
+  border: 1.5px solid var(--bg-navy);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0px var(--bg-navy);
+  white-space: nowrap;
+}
+
+.doodle-tag-green {
+  background-color: #eafbf0;
+  color: var(--bg-green);
+  border-color: var(--bg-green);
+}
+
+.doodle-tag-yellow {
+  background-color: var(--bg-yellow);
+  color: var(--bg-navy);
+}
+
+.doodle-tag-orange {
+  background-color: var(--bg-orange);
+  color: #ffffff;
+}
+
+.doodle-tag-navy {
+  background-color: var(--bg-navy);
+  color: #ffffff;
+}
+
+.tag-tilt-l {
+  transform: rotate(-4deg);
+}
+
+.tag-tilt-r {
+  transform: rotate(3.5deg);
+}
+
+.doodle-float-a {
+  animation: doodleFloatA 5.8s ease-in-out infinite;
+}
+
+.doodle-float-b {
+  animation: doodleFloatB 6.6s ease-in-out infinite;
+}
+
+.doodle-sway {
+  transform-origin: bottom center;
+  animation: doodleSway 6.2s ease-in-out infinite;
+}
+
+.doodle-spin-slow {
+  animation: doodleSpinSlow 28s linear infinite;
+}
+
+.chai-steam {
+  animation: chaiSteamRise 2.4s ease-in-out infinite;
+}
+
+.chai-steam.steam-2 {
+  animation-delay: 0.5s;
+}
+
+.chai-steam.steam-3 {
+  animation-delay: 1s;
+}
+
+@keyframes doodleFloatA {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(2deg);
+  }
+}
+
+@keyframes doodleFloatB {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(2deg);
+  }
+
+  50% {
+    transform: translate3d(4px, -9px, 0) rotate(-2.5deg);
+  }
+}
+
+@keyframes doodleSway {
+
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes doodleSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes chaiSteamRise {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 1559px) and (min-width: 1340px) {
+  .side-doodle {
+    opacity: 0.72;
+  }
+
+  .side-doodle-left {
+    left: 10px;
+    transform: scale(0.78);
+  }
+
+  .side-doodle-right {
+    right: 10px;
+    transform: scale(0.78);
+  }
+}
+
+@media (max-width: 1339px) and (min-width: 1120px) {
+  .side-rail {
+    display: none;
+  }
+
+  .side-doodle {
+    opacity: 0.42;
+  }
+
+  .side-doodle-left {
+    left: 4px;
+    transform: scale(0.66);
+  }
+
+  .side-doodle-right {
+    right: 4px;
+    transform: scale(0.66);
+  }
+}
+
+@media (max-width: 1119px) {
+  .side-doodles-layer {
+    display: none;
+  }
+}
+
 .section-container {
+  position: relative;
+  z-index: 2;
   max-width: 1320px;
   margin: 0 auto;
   padding: 80px 24px;
@@ -1584,8 +1838,8 @@ SECTION 03: OPEN GREENS EXPERIENCE (3 IN ONE LINE, 3 IN ANOTHER, ENLARGED)
   position: relative;
   background-color: #ffffff;
   background-image:
-  radial-gradient(circle at 0px 9px, var(--bg-canvas) 3.5px, transparent 4px),
-  radial-gradient(circle at 100% 9px, var(--bg-canvas) 3.5px, transparent 4px);
+    radial-gradient(circle at 0px 9px, var(--bg-canvas) 3.5px, transparent 4px),
+    radial-gradient(circle at 100% 9px, var(--bg-canvas) 3.5px, transparent 4px);
   background-size: 100% 18px;
   border: 2px solid var(--bg-navy);
   box-shadow: 7px 7px 0px var(--bg-navy);
@@ -1597,8 +1851,8 @@ SECTION 03: OPEN GREENS EXPERIENCE (3 IN ONE LINE, 3 IN ANOTHER, ENLARGED)
   border-radius: 4px;
   overflow: hidden;
   transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1),
-  box-shadow 320ms cubic-bezier(0.2, 0.9, 0.4, 1),
-  border-color 240ms ease-out;
+    box-shadow 320ms cubic-bezier(0.2, 0.9, 0.4, 1),
+    border-color 240ms ease-out;
   will-change: transform, box-shadow;
   width: 100%;
   min-width: 0;
@@ -1632,12 +1886,12 @@ SECTION 03: OPEN GREENS EXPERIENCE (3 IN ONE LINE, 3 IN ANOTHER, ENLARGED)
   width: 65%;
   height: 100%;
   background: linear-gradient(108deg,
-  transparent 15%,
-  rgba(255, 255, 255, 0.28) 32%,
-  rgba(249, 99, 21, 0.22) 46%,
-  rgba(250, 204, 21, 0.28) 54%,
-  rgba(255, 255, 255, 0.7) 62%,
-  transparent 82%);
+      transparent 15%,
+      rgba(255, 255, 255, 0.28) 32%,
+      rgba(249, 99, 21, 0.22) 46%,
+      rgba(250, 204, 21, 0.28) 54%,
+      rgba(255, 255, 255, 0.7) 62%,
+      transparent 82%);
   transform: skewX(-20deg);
   transition: left 650ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -1652,6 +1906,10 @@ SECTION 03: OPEN GREENS EXPERIENCE (3 IN ONE LINE, 3 IN ANOTHER, ENLARGED)
 /* Playful Neo-Brutalist Tilts */
 .tilt-1 {
   transform: rotate(-1.4deg);
+}
+
+.tilt-2 {
+  transform: rotate(1.2deg);
 }
 
 /* Elevated Hover State with Layered Ambient Diffusion */
@@ -1759,12 +2017,6 @@ SECTION 03: OPEN GREENS EXPERIENCE (3 IN ONE LINE, 3 IN ANOTHER, ENLARGED)
   transform: rotate(1.3deg);
 }
 
-.postage-stamp:hover {
-  transform: translateY(-8px) rotate(0deg) scale(1.02);
-  box-shadow: 12px 12px 0px var(--bg-navy);
-  z-index: 10;
-}
-
 /* Stamp Inner Structure */
 .stamp-inner-body {
   position: relative;
@@ -1829,10 +2081,6 @@ SECTION 03: OPEN GREENS EXPERIENCE (3 IN ONE LINE, 3 IN ANOTHER, ENLARGED)
   object-fit: cover;
   display: block;
   transition: transform 300ms ease-out;
-}
-
-.postage-stamp:hover .stamp-img {
-  transform: scale(1.05);
 }
 
 /* Stamp Typography & Copy */
@@ -3256,7 +3504,6 @@ RESPONSIVE MEDIA QUERIES (LAPTOP, TABLET & MOBILE)
     display: flex;
   }
 
-
   .hero-laptop-split {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -3393,8 +3640,6 @@ RESPONSIVE MEDIA QUERIES (LAPTOP, TABLET & MOBILE)
     gap: 8px;
   }
 
-
-
   .footer-container {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -3471,6 +3716,44 @@ RESPONSIVE MEDIA QUERIES (LAPTOP, TABLET & MOBILE)
     box-sizing: border-box;
   }
 
+  .header-container {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .header-brand-wrap {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-logo-img {
+    height: 34px;
+  }
+
+  .site-header.scrolled .brand-logo-img {
+    height: 32px;
+  }
+
+  .status-live-pill {
+    padding: 4px 10px;
+  }
+
+  .status-live-pill .pill-text {
+    display: none;
+  }
+
+  .status-live-pill::after {
+    content: "LIVE";
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--bg-green);
+  }
+
+  .hero-col-left,
+  .hero-col-right {
+    min-width: 0;
+  }
+
   .hero-titan-title {
     font-size: clamp(2rem, 9vw, 2.75rem);
     word-break: break-word;
@@ -3516,7 +3799,7 @@ RESPONSIVE MEDIA QUERIES (LAPTOP, TABLET & MOBILE)
   }
 
   .route-cards-grid,
-  .greens-engraved-grid,
+  .stamps-two-row-grid,
   .prizes-grid,
   .regions-passport-grid,
   .sponsor-tiers-grid,
@@ -3532,17 +3815,6 @@ RESPONSIVE MEDIA QUERIES (LAPTOP, TABLET & MOBILE)
 }
 
 @media (max-width: 480px) {
-  .status-live-pill .pill-text {
-    display: none;
-  }
-
-  .status-live-pill::after {
-    content: "LIVE";
-    font-size: 0.72rem;
-    font-weight: 800;
-    color: var(--bg-green);
-  }
-
   .countdown-header-row {
     flex-direction: column;
     align-items: flex-start;
@@ -3799,5 +4071,35 @@ body.cursor-pressed .custom-cursor-ring {
   .cursor-click-ripple,
   .cursor-trail-particle {
     display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .site-header,
+  .pulsing-dot,
+  .pulsing-dot::after,
+  .ready-shape-sun,
+  .ready-shape-orbit,
+  .ready-shape-ring,
+  .ready-shape-diamond,
+  .ready-shape-star,
+  .ready-shape-squiggle,
+  .ready-float-chip,
+  .doodle-float-a,
+  .doodle-float-b,
+  .doodle-sway,
+  .doodle-spin-slow,
+  .chai-steam {
+    animation: none !important;
+  }
+
+  .nav-active-indicator,
+  .mobile-nav-drawer,
+  .mobile-nav-link,
+  .status-live-pill::before,
+  .btn-header-cta::after,
+  .ready-poster-wrap {
+    transition: none !important;
   }
 }
