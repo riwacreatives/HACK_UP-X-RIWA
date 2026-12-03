@@ -19,7 +19,7 @@
 - **Phase 01 (Registrations Open):** Until December 31, 2025 on [Unstop](https://unstop.com/hackathons/hack-uttar-pradesh-2026-riwa-creatives-1817499)
 - **Phase 02 (Online Prelims & Mentorship):** January 01 – January 08, 2026
 - **Phase 03 (Finalist Squad Shortlist):** January 09, 2026 *(Top 60 Squads / 240 Finalists)*
-- **Phase 04 (In-Person Grand Finale):** January 10 – January 15, 2026 *(Finale: Jan 11)*
+- **Phase 04 (In-Person Grand Finale):** January 10 – January 17, 2026 *(Finale: Jan 17)*
 
 ### 🏆 Prize Pool & Fast-Track Pipelines
 - **₹45,000+ Direct Cash Grants:**

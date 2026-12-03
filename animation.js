@@ -482,7 +482,7 @@ function initCountdown() {
     const now = Date.now();
     if (target - now <= 0) {
       // If end of year passed, target Grand Finale January
-      target = new Date(`${currentYear + 1}-01-15T21:00:00+05:30`).getTime();
+      target = new Date(`${currentYear + 1}-01-17T21:00:00+05:30`).getTime();
     }
     if (target - now <= 0) {
       // Rolling sprint fallback

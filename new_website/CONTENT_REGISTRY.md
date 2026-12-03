@@ -7,7 +7,7 @@
 ## 1. META, SEO & GEO TARGETING
 
 * **Page Title:** `Hack Uttar Pradesh 2026 | Powered by Riwa Creatives`
-* **Meta Description:** `Northern India's premier hybrid hackathon for creators, builders, and innovators across Uttar Pradesh. ₹45,000+ cash prizes, ₹19,000+ merch & direct PPOs. Grand Finale on January 11, 2026.`
+* **Meta Description:** `Northern India's premier hybrid hackathon for creators, builders, and innovators across Uttar Pradesh. ₹45,000+ cash prizes, ₹19,000+ merch & direct PPOs. Grand Finale on January 17, 2026.`
 * **Meta Keywords:** `Hack Uttar Pradesh 2026, Hack UP, Riwa Creatives, Uttar Pradesh Hackathon, Lucknow Hackathon, Greater Noida Hackathon, Indian student hackathon, hybrid hackathon, AI for Bharat, ODOP, Web3, AgriTech`
 * **Author / Host:** `Riwa Creatives Foundry`
 * **Official URL:** `https://riwacreatives.in`
@@ -204,7 +204,7 @@
   * *Date:* January 09, 2026
   * *Action:* 240 builders (60 squads of up to 4 members) selected for the offline open greens finale.
 * **Phase 04: In-Person Grand Finale (Lucknow & Greater Noida)**
-  * *Window:* January 10 – January 15, 2026 *(Grand Finale Day: Sunday, January 11, 2026)*
+  * *Window:* January 10 – January 17, 2026 *(Grand Finale Day: Saturday, January 17, 2026)*
   * *Action:* Assemble at Gomti Riverfront (Lucknow) & Expressway Hub (Greater Noida). 24H build sprint, live lawn demos, jury evaluation, and awards ceremony.
 
 ---
@@ -245,8 +245,8 @@
    * *Tags:* `Solo or Teams (1-4)`, `Discord Matchmaking`, `Inter-District Pairing`
 
 5. **Q: What are the key dates and deadlines?**
-   * *A:* Online registrations remain open through December 31, 2025. Preliminary reviews and virtual mentorship sprints run from January 1 to 8, 2026. The In-Person Grand Finale will be hosted on Sunday, January 11, 2026 in Lucknow and Greater Noida.
-   * *Tags:* `Registration till Dec 31`, `Online Rounds till Jan 08`, `Grand Finale (Jan 11, 2026)`
+   * *A:* Online registrations remain open through December 31, 2025. Preliminary reviews and virtual mentorship sprints run from January 1 to 8, 2026. The In-Person Grand Finale will be hosted on Saturday, January 17, 2026 in Lucknow and Greater Noida.
+   * *Tags:* `Registration till Dec 31`, `Online Rounds till Jan 08`, `Grand Finale (Jan 17, 2026)`
 
 ---
 
